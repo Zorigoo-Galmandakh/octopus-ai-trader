@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf7f6">
+<title>OCTOPUS AI TRADER — Mobile</title>
+<style>
+:root{--ink:#173b43;--muted:#6d898d;--teal:#168779;--green:#159568;--red:#d45b62;--bg:#eaf7f6;--card:#fff;--line:#dceceb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 16px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#eaf7f6ee;backdrop-filter:blur(10px);z-index:2}
+.brand{font-weight:850;letter-spacing:.7px}.sub{font-size:11px;color:var(--muted);margin-top:2px}
+.pill{font-size:11px;font-weight:800;padding:7px 10px;border-radius:30px;background:#e2f6eb;color:#13784f}
+main{max-width:760px;margin:auto;padding:0 13px 32px}
+.hero{background:linear-gradient(135deg,#173f48,#236e70);color:white;border-radius:22px;padding:19px;margin-bottom:12px;box-shadow:0 8px 22px #164b4b20}
+.hero small{color:#c4e5e2}.balance{font-size:34px;font-weight:850;letter-spacing:-1px;margin:5px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px}
+.stat span,.muted{color:var(--muted);font-size:11px}.stat b{display:block;font-size:20px;margin-top:4px}
+.core{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;margin:12px 0}
+.octo{font-size:66px;line-height:1.2;filter:drop-shadow(0 5px 5px #174b4b20)}
+.core h2{margin:5px 0 2px;font-size:18px}.core p{margin:0;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:9px;margin-top:13px}.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:800;flex:1;font-size:14px}.start{background:#168779;color:white}.stop{background:#fbe9e9;color:#a73d45}
+.section{font-weight:850;margin:18px 3px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card h3{font-size:13px;margin:0 0 8px}.big{font-size:19px;font-weight:800}.green{color:var(--green)}.red{color:var(--red)}
+.coin{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #edf3f2;font-size:13px}.coin:first-of-type{border-top:0}
+.signal{font-size:10px;font-weight:800;padding:4px 7px;border-radius:8px;background:#e6f6ed;color:#16774e}
+.signal.hold{background:#f1f4f4;color:#62777a}
+.chart{height:78px;width:100%;display:block}.bars{display:flex;align-items:end;gap:4px;height:65px;margin-top:8px}.bars i{display:block;flex:1;background:#64b7a4;border-radius:4px 4px 0 0}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:18px 5px}
+.notice{background:#fff7e5;border:1px solid #f0dfb5;border-radius:13px;padding:11px;font-size:11px;color:#775b24;margin-top:12px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div><div class="brand">🐙 OCTOPUS AI TRADER</div><div class="sub">Mobile paper-trading prototype</div></div><div class="pill">● DEMO MODE</div></header>
+<main>
+<section class="hero"><small>ВИРТУАЛ ПОРТФЕЛЬ</small><div class="balance" id="balance">10,000.00 USDT</div><small>Эхлэх виртуал үлдэгдэл · зөвхөн demo өгөгдөл</small></section>
+<div class="stats">
+ <div class="stat"><span>НИЙТ P&L</span><b id="pnl">+0.00</b><span>USDT</span></div>
+ <div class="stat"><span>WIN RATE</span><b>—</b><span>Арилжааны дараа</span></div>
+ <div class="stat"><span>НЭЭЛТТЭЙ АРИЛЖАА</span><b id="open">0</b><span>Виртуал</span></div>
+ <div class="stat"><span>AI ДОХИО</span><b id="signals">3</b><span>Жишээ дохио</span></div>
+</div>
+<section class="core"><div class="octo">🐙</div><h2>OCTOPUS AI CORE</h2><p id="status">Систем бэлэн · Demo simulation</p><div class="actions"><button class="btn start" onclick="startBot()">▶ ЭХЛҮҮЛЭХ</button><button class="btn stop" onclick="stopBot()">■ ЗОГСООХ</button></div></section>
+<div class="section">ЗАХ ЗЭЭЛИЙН ХЯНАЛТ</div>
+<div class="grid">
+ <div class="card"><h3>COIN SCANNER</h3><div class="coin"><b>BTC/USDT</b><span class="signal">WATCH</span></div><div class="coin"><b>ETH/USDT</b><span class="signal">WATCH</span></div><div class="coin"><b>SOL/USDT</b><span class="signal hold">HOLD</span></div></div>
+ <div class="card"><h3>AI SIGNAL</h3><div class="big">3</div><div class="muted">Жишээ ажиглалтын дохио</div><div class="coin"><b>Momentum</b><span>Medium</span></div><div class="coin"><b>Risk</b><span>Guarded</span></div></div>
+ <div class="card"><h3>MARKET MOMENTUM</h3><div class="bars"><i style="height:34%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:88%"></i><i style="height:70%"></i><i style="height:96%"></i><i style="height:77%"></i></div><div class="muted">Чимэглэлийн жишээ график</div></div>
+ <div class="card"><h3>RISK MANAGER</h3><div class="big green">SAFE</div><div class="muted">Бодит захиалга илгээхгүй</div></div>
+ <div class="card"><h3>PORTFOLIO</h3><div class="big">10,000.00</div><div class="muted">Виртуал USDT</div></div>
+ <div class="card"><h3>WHALE TRACKER</h3><div class="big">—</div><div class="muted">Одоогоор холбогдоогүй</div></div>
+</div>
+<div class="section">АРИЛЖААНЫ ТҮҮХ</div><section class="card" id="history"><div class="muted">Одоогоор виртуал арилжаа хийгдээгүй.</div></section>
+<div class="notice"><b>Чухал:</b> Энэ нь утсан дээр шууд нээгдэх визуал прототип. Бодит биржийн үнэ, AI шинжилгээ, үүлэн сервер болон жинхэнэ paper-trading хөдөлгүүр холбогдоогүй. Дэлгэц дээрх жишээ мэдээлэл бодит арилжааны үр дүн биш.</div>
+<footer>OCTOPUS AI TRADER · Mobile Prototype v0.1</footer>
+</main>
+<script>
+let running=false, balance=10000, pnl=0, trades=0;
+function startBot(){running=true;document.getElementById('status').textContent='DEMO BOT асаалттай · бодит захиалга илгээхгүй';}
+function stopBot(){running=false;document.getElementById('status').textContent='DEMO BOT зогссон';}
+</script></body></html>
